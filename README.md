@@ -30,3 +30,7 @@ Deployment unit key: `control-plane`
 ```bash
 git clone git@github.com-avanora:Ava-Nora/avanora-control-plane.git
 ```
+
+## Developer session
+
+Start here: [SESSION.md](SESSION.md) · [AGENTS.md](AGENTS.md)

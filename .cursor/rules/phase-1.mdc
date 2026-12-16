@@ -1,0 +1,32 @@
+---
+description: Ava-Nora Phase 1 focus for control-plane
+alwaysApply: true
+---
+
+# Phase 1 — avanora-control-plane
+
+Active phase is **SaaS Control Plane Foundation**.
+
+- Repo unit: `control-plane`
+- Read `SESSION.md` and `AGENTS.md` before coding.
+- Canonical plan: `avanora-docs/docs/sessions/PHASE-1.md`.
+
+## Do
+
+- Org → BU → Team → User models + Alembic migrations
+- Tenant/admin CRUD APIs with JWT roles + OPA checks
+- Entitlement / subscription feature flags (deny when missing)
+- Platform admin APIs under `/api/v1/platform/`
+- Agent registry **metadata** stubs only (no execute)
+
+## Do not
+
+- UserEnvironment operator / K8s (Phase 2)
+- Agent execute, RAG chunks, MCP tool invoke, TEE/key-release
+- Storing prompt or document plaintext
+
+## Always
+
+- JWT + OPA deny-by-default; never trust client tenant IDs alone
+- No secrets/plaintext prompts in logs
+- NoraSeal naming only (not Veil); gateway never decrypts app payloads
