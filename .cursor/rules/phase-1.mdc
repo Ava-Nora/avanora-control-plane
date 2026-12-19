@@ -13,7 +13,8 @@ Active phase is **SaaS Control Plane Foundation**.
 
 ## Do
 
-- Org → BU → Team → User models + Alembic migrations
+- Org → BU → Team → User models + Flyway migrations, PostgreSQL RLS
+- Production stack: Java 21 Spring Boot, Spring Security, JPA, Redis, OpenAPI (ADR-005). Do not implement this unit as FastAPI.
 - Tenant/admin CRUD APIs with JWT roles + OPA checks
 - Entitlement / subscription feature flags (deny when missing)
 - Platform admin APIs under `/api/v1/platform/`

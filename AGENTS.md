@@ -16,7 +16,7 @@ Authoritative session: clone/read `Ava-Nora/avanora-docs` → `docs/sessions/PHA
 
 ### Build
 
-- Org → BU → Team → User models + Alembic migrations
+- Org → BU → Team → User models + Flyway migrations, PostgreSQL RLS
 - Tenant/admin CRUD APIs with JWT roles + OPA checks
 - Entitlement / subscription feature flags (deny when missing)
 - Platform admin APIs under `/api/v1/platform/`
@@ -40,7 +40,7 @@ Authoritative session: clone/read `Ava-Nora/avanora-docs` → `docs/sessions/PHA
 2. Never log secrets, tokens, or prompt/attachment plaintext.
 3. Do not decrypt NoraSeal payloads in gateway or control-plane services.
 4. Do not rename NoraSeal to Veil; do not port legacy hop crypto as E2EE.
-5. Prefer FastAPI + Pydantic v2 + SQLAlchemy 2 async + Alembic + Postgres unless this repo is gateway/Keycloak config.
+5. Production control plane is Java 21 Spring Boot, Spring Security, JPA, Flyway, PostgreSQL RLS, Redis, and OpenAPI (ADR-005). Do not implement this unit as FastAPI.
 6. OpenAPI + Problem+JSON errors + Idempotency-Key on creates.
 7. If a request requires Phase 2+ features, document as Planned and stop.
 

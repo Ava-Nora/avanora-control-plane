@@ -11,7 +11,7 @@ Tenant hierarchy, entitlements, and admin APIs over Postgres — configuration/m
 
 ## Phase 1 deliverables
 
-- Org → BU → Team → User models + Alembic migrations
+- Org → BU → Team → User models + Flyway migrations, PostgreSQL RLS
 - Tenant/admin CRUD APIs with JWT roles + OPA checks
 - Entitlement / subscription feature flags (deny when missing)
 - Platform admin APIs under `/api/v1/platform/`
@@ -35,7 +35,7 @@ Tenant hierarchy, entitlements, and admin APIs over Postgres — configuration/m
 - Encryption product: **NoraSeal** (Phase 6). This control-plane service must not store/decrypt prompt plaintext.
 - Control loop: LLM proposes → OPA decides → gateway enforces → guardrails inspect.
 - Tenancy: Organization → Business Unit → Team → User. Verify JWT claims; never trust client-only tenant IDs.
-- Stack: Python 3.12+, FastAPI, Pydantic v2, SQLAlchemy 2 async, Alembic, PostgreSQL 16+ (unless this unit is APISIX/Keycloak config).
+- Stack: ADR-005 — Java 21, Spring Boot, Spring Security OAuth2 Resource Server, Spring Data JPA, PostgreSQL 16+, Flyway, RLS, Redis, OpenAPI. Do not extend FastAPI control-plane stubs as production.
 
 ## Sibling Phase 1 repos
 
