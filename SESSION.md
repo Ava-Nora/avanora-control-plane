@@ -31,7 +31,7 @@ Tenant hierarchy, entitlements, and admin APIs over Postgres — configuration/m
 
 ## Platform constraints
 
-- Blueprint ACCEPTED 2026-12-16 — follow `avanora-docs`, not legacy hop/Veil.
+- Blueprint ACCEPTED 2026-12-16 — follow `avanora-docs`.
 - Encryption product: **NoraSeal** (Phase 6). This control-plane service must not store/decrypt prompt plaintext.
 - Control loop: LLM proposes → OPA decides → gateway enforces → guardrails inspect.
 - Tenancy: Organization → Business Unit → Team → User. Verify JWT claims; never trust client-only tenant IDs.

@@ -30,4 +30,4 @@ Active phase is **SaaS Control Plane Foundation**.
 
 - JWT + OPA deny-by-default; never trust client tenant IDs alone
 - No secrets/plaintext prompts in logs
-- NoraSeal naming only (not Veil); gateway never decrypts app payloads
+- NoraSeal naming only; gateway never decrypts app payloads

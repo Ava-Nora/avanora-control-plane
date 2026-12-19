@@ -7,7 +7,7 @@ Tenant, entitlement, agent registry, admin APIs
 This repository is a **deployment unit** of the Ava-Nora Platform.
 
 - Blueprint: **ACCEPTED** 2026-12-16 — see `avanora-docs`
-- Encryption product: **NoraSeal** (not legacy hop crypto)
+- Encryption product: **NoraSeal**
 - Control loop: LLM proposes → OPA decides → Execution Gateway enforces → Guardrails inspect
 
 Deployment unit key: `control-plane`
