@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: [self-hosted, avanora]
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Required scaffold files
+        run: |
+          set -euo pipefail
+          test -f README.md
+          test -f AGENTS.md
+          test -f SESSION.md
+          test -d src
+          test -d tests
+          test -d deployments
+          echo "Scaffold smoke checks passed."
