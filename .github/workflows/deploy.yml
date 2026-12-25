@@ -1,0 +1,42 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, avanora]
+    environment: dev
+    env:
+      KUBECONFIG_SECRET: ${{ secrets.KUBECONFIG }}
+      HELM_VALUES_SECRET: ${{ secrets.HELM_VALUES }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Fail closed without runner tools or kubeconfig
+        run: |
+          set -euo pipefail
+          if [ -z "${KUBECONFIG_SECRET}" ]; then
+            echo "Missing GitHub secret KUBECONFIG. Deploy fails closed."
+            exit 1
+          fi
+          command -v kubectl >/dev/null || { echo "kubectl is not installed on the self-hosted runner."; exit 1; }
+          command -v helm >/dev/null || { echo "helm is not installed on the self-hosted runner."; exit 1; }
+          umask 077
+          printf '%s\n' "$KUBECONFIG_SECRET" > "$RUNNER_TEMP/kubeconfig"
+          export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          kubectl cluster-info >/dev/null
+
+      - name: Placeholder until a Helm chart exists
+        run: |
+          set -euo pipefail
+          echo "No Helm chart is present in this repository yet."
+          echo "HELM_VALUES is reserved as a GitHub secret name for a future chart overlay."
+          echo "Refusing to invent a deploy. This job fails closed."
+          exit 1
